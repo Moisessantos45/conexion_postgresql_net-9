@@ -16,7 +16,8 @@ sealed class Program
     {
         var serviceCollection = new ServiceCollection();
         WireUpServices(serviceCollection);
-        Services = serviceCollection.BuildServiceProvider();
+        using var provider = serviceCollection.BuildServiceProvider();
+        Services = provider;
 
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
     }
